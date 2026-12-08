@@ -7,12 +7,13 @@ with sync_playwright() as p:
     page = context.new_page()
     page.goto("https://testing.qaautomationlabs.com/")
     page.locator("//i[@class='nav-icon fas fa-window-restore']").click()
-    for frame in page.frames:
-        print(frame)
-    frame = page.frame(name="iframe1")
+    
+
+    
+    frame = page.frame_locator("iframe[name='iframe1']")
     frame.get_by_title("Click me in iframe 1").click()
     page.screenshot(path="fullpage.png")
-    frame2= page.frame("name='iframe2')
+    frame2= page.frame_locator("iframe[name='iframe2']")
     frame2.get_by_title("Click me in iframe 2").click()
     page.screenshot(path="fullpage1.png")
     
