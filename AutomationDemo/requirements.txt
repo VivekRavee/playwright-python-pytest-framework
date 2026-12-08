@@ -1,0 +1,9 @@
+playwright
+pytest
+pytest-html
+allure-pytest
+pytest-xdist
+pytest-rerunfailures
+pandas
+openpyxl
+python-docx
