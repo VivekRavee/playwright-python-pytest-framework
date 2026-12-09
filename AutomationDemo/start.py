@@ -16,7 +16,18 @@ with sync_playwright() as p:
     frame2= page.frame_locator("iframe[name='iframe2']")
     frame2.get_by_title("Click me in iframe 2").click()
     page.screenshot(path="fullpage1.png")
-    
+
+    page.locator("//i[@class='nav-icon fas fa-hand-rock']").click()
+    item1 = page.get_by_test_id("dnd-item-1")
+    item2 = page.get_by_test_id("dnd-item-2")
+    item1.drag_to(item2)
+    page.wait_for_timeout(3000)
+    page.screenshot(path="drag.png")
+    item1.hover()
+    page.mouse.down()
+    item2.hover()
+    page.mouse.up()
+    page.screenshot(path="drag2.png")
 
     """
     page .goto("https://shop.qaautomationlabs.com/")
