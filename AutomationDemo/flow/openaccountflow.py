@@ -5,6 +5,10 @@ class OpenAccountFlow:
         self.login = Login(page)
         self.home = Home(page)
     def execute(self,test_data):
-        self.login.login(test_data["username"],test_data["password"])
-        self.home.open_account(test_data["new account type"],test_data["from account number"])
+        login_data = test_data["login"]
+        self.login.login(login_data["username"],login_data["password"])
+        
+        account_data = test_data["openaccount"]
+        self.home.open_account(account_data["new account type"],account_data["from account number"])
+
 
