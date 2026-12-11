@@ -216,3 +216,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Screenshots
+screenshots/
+*.png
+*.jpg
+*.jpeg
+# Videos
+videos/
+*.webm
+# Traces
+traces/
+*.zip
+
+# Allure
+allure-results/
+allure-report/
+reports/
